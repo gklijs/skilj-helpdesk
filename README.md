@@ -1,6 +1,6 @@
 # skilj-helpdesk
 
-[![CI](https://github.com/gklijs/sklij-helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/gklijs/sklij-helpdesk/actions/workflows/ci.yml)
+[![CI](https://github.com/gklijs/skilj-helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/gklijs/skilj-helpdesk/actions/workflows/ci.yml)
 
 A showcase SaaS helpdesk built on [skilj](https://crates.io/crates/skilj) (the released 0.4.0 from crates.io) — a Rust library for
 event-sourced, DDD-style applications. This project exists to exercise
@@ -903,3 +903,17 @@ the whole ramp, and slow-statement warnings down from 71 to 4. It also
 flags the one open item every report since 09-18b has raised and none
 has yet investigated: RSS still reaches ~4.6GB under sustained
 1600/s offered load.
+
+## License
+
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or
+  http://www.apache.org/licenses/LICENSE-2.0)
+- MIT license ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
+
+at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion
+in this project, as defined in the Apache-2.0 license, shall be dual-licensed as above, without
+any additional terms or conditions.
