@@ -50,7 +50,11 @@ def main():
         return subprocess.check_output(['docker', *command], **kwargs)
 
     def sql(db, statement, quiet=False):
-        return docker('exec', container, 'psql', '-U', 'postgres', '-d', db,
+        # Over TCP, not the Unix socket: the image's entrypoint first runs a
+        # temporary server that listens only on the socket, then restarts it,
+        # so a socket connection can succeed just before the server goes away.
+        return docker('exec', '-e', 'PGPASSWORD=postgres', container, 'psql',
+                      '-h', '127.0.0.1', '-U', 'postgres', '-d', db,
                       '-v', 'ON_ERROR_STOP=1', '-tAc', statement,
                       stderr=subprocess.DEVNULL if quiet else None).decode().strip()
 
